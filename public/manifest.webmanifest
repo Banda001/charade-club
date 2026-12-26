@@ -1,7 +1,8 @@
 {
   "name": "Charade Club",
   "short_name": "Charade Club",
-  "description": "The fast, frantic act-it-out party game with decks for couples, friends, youth fellowships, family nights and more.",
+  "description": "The fast, frantic act-it-out party game built for Zambia — decks for first dates, date nights, friends, youth fellowships, family and work.",
+  "lang": "en-ZM",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

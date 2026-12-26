@@ -138,7 +138,8 @@ for (const deck of BUILT_IN_DECKS) {
 
 check(ALL_DECKS.length === BUILT_IN_DECKS.length + 1, 'ALL_DECKS should contain the built-in decks plus Everything Mix.');
 check(EVERYTHING_DECK.id === 'everything', 'Everything Mix has an unexpected id.');
-check(BUILT_IN_DECKS.length === 10, `Expected 10 built-in decks, found ${BUILT_IN_DECKS.length}.`);
+check(BUILT_IN_DECKS.length === 11, `Expected 11 built-in decks, found ${BUILT_IN_DECKS.length}.`);
+check(BUILT_IN_DECKS.some((deck) => deck.id === 'first-date'), 'Expected a built-in First Date deck for two.');
 const everythingKeys = new Set(EVERYTHING_DECK.words.map((word) => word.text.trim().toLowerCase()));
 check(
   everythingKeys.size === EVERYTHING_DECK.words.length,

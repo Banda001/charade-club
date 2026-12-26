@@ -675,7 +675,7 @@ svg {
 .hero-card--c {
   right: -2%;
   bottom: 4%;
-  z-index: 2;
+  z-index: 4;
   width: clamp(160px, 39%, 212px);
   transform: rotate(7deg);
 }
@@ -1981,6 +1981,10 @@ svg {
   color: var(--ink-soft);
   font-size: 0.78rem;
   line-height: 1.45;
+}
+
+.team-pair-hint {
+  margin-top: 14px;
 }
 
 .option-row {
@@ -4081,6 +4085,14 @@ svg {
   color: var(--ink);
 }
 
+.how-tip p {
+  margin: 0;
+}
+
+.how-tip p + p {
+  margin-top: 6px;
+}
+
 .toast-region {
   position: fixed;
   bottom: max(24px, env(safe-area-inset-bottom));
@@ -4513,10 +4525,12 @@ svg {
   .deck-tag {
     max-width: 100%;
     padding: 3px 7px;
-    overflow: hidden;
+    border-radius: 10px;
     font-size: 0.53rem;
     letter-spacing: 0.045em;
-    text-overflow: ellipsis;
+    line-height: 1.15;
+    text-align: left;
+    white-space: normal;
   }
 
   .deck-count {
@@ -4551,6 +4565,7 @@ svg {
 
   .deck-blurb {
     display: -webkit-box;
+    flex: 0 0 auto;
     margin-bottom: 10px;
     overflow: hidden;
     font-size: 0.85rem;

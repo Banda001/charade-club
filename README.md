@@ -2,7 +2,7 @@
 
 **Stop talking. Start acting.**
 
-Charade Club is a fast, colourful, act-it-out party game for one shared phone (or laptop). Pick a deck made for your crowd, split into teams, pass the phone to the actor, and score as many prompts as you can before the clock runs out.
+Charade Club is a fast, colourful, act-it-out party game for one shared phone (or laptop), made for Zambia. Pick a deck built for your people, split into teams, pass the phone to the actor, and score as many prompts as you can before the clock runs out.
 
 No sign-ups, no backend, no app store — just static files that run in the browser and work offline once loaded.
 
@@ -10,8 +10,9 @@ No sign-ups, no backend, no app store — just static files that run in the brow
 
 ## Features
 
-- **10 curated decks, 40 prompts each** — date night, friends, youth fellowship, Bible stories, family, kids, office, dinner party, sports and movie/TV night.
-- **Everything Mix** — all 400 prompts in one giant shuffled deck.
+- **11 curated decks, 40 prompts each** — first date, date night, the group chat, youth fellowship, Bible stories, family, kids, office, chisanyama nights, match day and movie night — all written with a Zambian voice (nshima, load shedding, minibuses, kwacha, Chipolopolo and more).
+- **First Date deck** — a clean, playful deck made for a couple on their official first date. Two players? Use two teams of one: one acts, the other guesses, then swap.
+- **Everything Mix** — all 440 prompts in one giant shuffled deck.
 - **Deck Studio** — build, edit and delete your own decks right in the browser. Add `| easy`, `| medium` or `| hard` to any line to set its difficulty; decks are saved to `localStorage`.
 - **Flexible game setup** — 2–4 teams with editable names, 30/45/60/90/120-second turns, 1–4 turns per team, 0/2/3/5/unlimited skips, and Mix/Easy/Medium/Hard difficulty (with a graceful fallback if a deck has no prompts at that level).
 - **Fair word bag** — prompts never repeat until the whole pool is used, including across skips and turns.
@@ -24,19 +25,20 @@ No sign-ups, no backend, no app store — just static files that run in the brow
 
 | Deck | Vibe | Prompts |
 | --- | --- | --- |
+| First Date | Official first date | 40 |
 | Date Night | Couples | 40 |
 | The Group Chat | Friends | 40 |
 | Youth Night | Youth fellowship | 40 |
 | Bible Stories | Bible stories | 40 |
-| Family Game Night | Family | 40 |
+| Family Game Night | Family night | 40 |
 | Kids' Corner | Kids | 40 |
-| Office Party | Work | 40 |
-| Dinner Party | Food lovers | 40 |
-| Game Day | Sports fans | 40 |
+| Office Party | Work party | 40 |
+| Chisanyama & Chill | Food lovers | 40 |
+| Match Day | Sports fans | 40 |
 | Screen Time | Movie night | 40 |
-| Everything Mix | Surprise me | 400 unique prompts |
+| Everything Mix | Surprise me | 440 unique prompts |
 
-Every built-in deck is balanced by difficulty (easy / medium / hard) so the Difficulty option is meaningful out of the box.
+Every built-in deck is balanced by difficulty (easy / medium / hard) so the Difficulty option is meaningful out of the box. Kids' Corner is weighted toward younger players.
 
 ## Quick start
 
@@ -61,6 +63,10 @@ npm run check     # project checks: files, asset references, syntax, deck data, 
 
 House rules: no spoken words, no spelling, no mouthing, no pointing at objects in the room. Gestures, faces and questionable dance moves are all fair game.
 
+### Playing as a pair (or on a first date)
+
+The game needs two teams, so two people play as **two teams of one**. On your turn you hold the phone and act; the other person guesses, and you tap **Got it!** when they get it. Then swap. It is a great icebreaker on a first date — try the **First Date** deck, pick something short like 30 or 45 seconds and keep it light.
+
 > **Keyboard:** `Space` Got it! · `S` skip · `P` / `Esc` pause · `Esc` or `P` again resumes. Shortcuts are disabled while a dialog is open or the pause menu is showing (except resume).
 
 ## Deck Studio
@@ -74,6 +80,8 @@ Open **Build your own deck** from the deck grid (or use *Edit deck* on any deck 
 - *Edit deck* / *Delete* on the setup screen works only for your own decks. Built-in decks stay read-only so they can't be broken.
 
 If browser storage is blocked (for example, strict private browsing), decks and settings still work for the current session and the app tells you they won't persist.
+
+Great custom deck ideas: your kitchen party crew, your komboni WhatsApp group, your church youth camp, your work team or your family's inside jokes.
 
 ## Project structure
 
@@ -105,22 +113,22 @@ charade-club/
 ## Architecture notes
 
 - **No framework, no build step.** Native ES modules, one global stylesheet and a tiny hash router (`#/`, `#/setup/<deckId>`, `#/studio`, `#/studio/<deckId>`, `#/play`). Hash routing means refreshes and deep links work on any static host; `wrangler.jsonc` also enables single-page-application fallback.
-- **Pure rules in `engine.js`.** Shuffling, the fair `WordBag`, the round-major schedule, standings, time formatting, studio parsing and deck sanitizing are pure functions with 14 unit tests.
+- **Pure rules in `engine.js`.** Shuffling, the fair `WordBag`, the round-major schedule, standings, time formatting, studio parsing and deck sanitizing are pure functions with 16 unit tests.
 - **Runtime state in `app.js`.** A single `state` object drives rendering. Rendering uses safe `esc()`-escaped templates; every user-entered value (team names, deck names, prompts, descriptions) is escaped.
 - **Timing.** The turn clock is driven by `requestAnimationFrame` against a `performance.now()` deadline so it stays accurate even if frames are dropped; pause stores the remaining milliseconds. The clock keeps running if the device sleeps, but the screen is kept awake with Wake Lock where supported and the game auto-pauses when the tab is hidden.
 - **Sound.** All effects are synthesised with the Web Audio API on first user gesture — no audio files to download.
 - **Validation on load.** Custom decks read from `localStorage` pass through `sanitizeCustomDeck()` (IDs, palette colours, emoji length, prompt limits, text lengths), so hand-edited or stale storage can't inject HTML or break the UI.
 - **Security headers.** `public/_headers` sets a strict CSP (`script-src 'self'`), `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and long-lived font caching. All assets, including fonts, are same-origin.
-- **Service worker** is registered only in secure production contexts (not localhost), and uses network-first with cache fallback so updates arrive immediately when online.
+- **Service worker** is registered only in secure production contexts (not localhost), and uses network-first with cache fallback so updates arrive immediately when online. Bump `CACHE` in `public/sw.js` when shipping big changes.
 
 ## Testing
 
 ```bash
-npm test     # 14 unit tests (node:test, no dependencies)
-npm run check  # 1,300+ static checks across files, links, syntax, deck data and config
+npm test       # 16 unit tests (node:test, no dependencies)
+npm run check  # 1,400+ static checks across files, links, syntax, deck data and config
 ```
 
-The unit tests cover deck data integrity, uniqueness, the word bag's no-repeat behaviour, schedule order, standings/ties/zero-score cases, time formatting, studio parsing limits and deck sanitizing (including a reload round-trip).
+The unit tests cover deck data integrity (11 decks × 40 prompts, 440 unique overall), the First Date deck, Zambian voice guardrails, uniqueness, the word bag's no-repeat behaviour, schedule order, standings/ties/zero-score cases, time formatting, studio parsing limits and deck sanitizing (including a reload round-trip).
 
 ## Deploying to Cloudflare
 
@@ -170,10 +178,11 @@ Because routing is hash-based, the `public/` folder also works as-is on GitHub P
 
 ## Making it yours
 
-- **Add or tweak prompts:** edit `public/js/data.js`. Built-in decks are plain arrays of `[text, level]` pairs (`1` = easy, `2` = medium, `3` = hard). `npm run check` verifies each deck's fields, limits, duplicates and difficulty levels.
+- **Add or tweak prompts:** edit `public/js/data.js`. Built-in decks are plain arrays of `[text, level]` pairs (`1` = easy, `2` = medium, `3` = hard). `npm run check` verifies each deck's fields, limits, duplicates and difficulty levels. Deck IDs must be lowercase letters with optional single hyphens (e.g. `first-date`).
+- **Keep it local:** the game is built for Zambian English speakers. Prefer nshima over pizza, minibuses over subways, Chipolopolo over the NFL, and keep prompts actable. A unit test checks that the decks keep their Zambian voice.
 - **Colours and emojis:** team colours live in `TEAM_COLORS`, studio options in `DECK_COLORS` and `DECK_EMOJIS` (also in `data.js`). If you add a studio colour, add it to `validColors` in `engine.js` too — `npm run check` verifies every palette colour survives the sanitizer.
 - **Design tokens:** fonts, colours, borders, shadows and easing curves are CSS custom properties at the top of `public/styles.css`.
-- **Adding a new built-in deck** updates the "10 curated vibes" stat and deck count automatically; `scripts/check.mjs` expects at least the ten shipped decks (update its count check if you intentionally change the line-up).
+- **Adding a new built-in deck** updates the hero stats and deck count if you adjust the numbers in `app.js`; `tests/engine.test.mjs` and `scripts/check.mjs` expect 11 built-in decks and 440 prompts (update them if you intentionally change the line-up).
 
 ## Accessibility & browser support
 
@@ -190,4 +199,4 @@ Everything runs in your browser. There are no accounts, analytics, cookies, netw
 ## Credits
 
 - Typefaces: **Bricolage Grotesque**, **DM Sans** and **Caveat**, self-hosted from `public/assets/fonts/` under the SIL Open Font License 1.1 (license files included alongside the fonts).
-- Design, prompts, code and chaos by [Banda001](https://github.com/Banda001).
+- Design, prompts, code and chaos by [Banda001](https://github.com/Banda001) — proudly made for Zambia. 🇿🇲

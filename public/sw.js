@@ -1,5 +1,5 @@
 /* Charade Club service worker — fresh when online, playable when offline. */
-const CACHE = 'charade-club-v1';
+const CACHE = 'charade-club-v2';
 const SHELL = [
   '/',
   '/index.html',

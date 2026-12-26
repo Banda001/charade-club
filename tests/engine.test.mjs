@@ -37,8 +37,8 @@ function seededRng(seed) {
   };
 }
 
-test('data: ten curated decks of 40 prompts each', () => {
-  assert.equal(BUILT_IN_DECKS.length, 10);
+test('data: eleven curated decks of 40 prompts each', () => {
+  assert.equal(BUILT_IN_DECKS.length, 11);
   for (const deck of BUILT_IN_DECKS) {
     assert.equal(deck.words.length, 40, `${deck.id} should have 40 prompts`);
   }
@@ -46,10 +46,34 @@ test('data: ten curated decks of 40 prompts each', () => {
   assert.equal(getBuiltInDeck('everything'), EVERYTHING_DECK);
 });
 
+test('data: a dedicated First Date deck for two players', () => {
+  const deck = getBuiltInDeck('first-date');
+  assert.ok(deck, 'First Date deck should be built in');
+  assert.equal(deck.name, 'First Date');
+  assert.equal(deck.tag, 'Official first date');
+  assert.equal(deck.emoji, '💌');
+  assert.equal(deck.words.length, 40);
+  assert.equal(ALL_DECKS.includes(deck), true);
+  assert.equal(new Set(deck.words.map((word) => word.text.toLowerCase())).size, 40);
+  const counts = countByLevel(deck.words);
+  assert.equal(counts.easy, 16);
+  assert.equal(counts.medium, 14);
+  assert.equal(counts.hard, 10);
+});
+
+test('data: decks carry a Zambian voice', () => {
+  const allPrompts = BUILT_IN_DECKS.flatMap((deck) => deck.words.map((word) => word.text)).join(' | ').toLowerCase();
+  for (const term of ['nshima', 'load shedding', 'chisanyama', 'kapenta', 'chipolopolo', 'copper queens', 'komboni', 'zambia', 'kwacha', 'muli bwanji']) {
+    assert.ok(allPrompts.includes(term), `decks should include a Zambian reference to "${term}"`);
+  }
+  const firstDate = getBuiltInDeck('first-date').words.map((word) => word.text.toLowerCase()).join(' | ');
+  assert.ok(firstDate.includes('nshima'), 'First Date deck should feel local too');
+});
+
 test('data: ids, copy, colours and emoji are well-formed', () => {
   const ids = new Set();
   for (const deck of ALL_DECKS) {
-    assert.match(deck.id, /^[a-z]+$/);
+    assert.match(deck.id, /^[a-z]+(?:-[a-z]+)*$/);
     assert.ok(!ids.has(deck.id), `duplicate deck id ${deck.id}`);
     ids.add(deck.id);
     assert.ok(deck.name.length >= 3 && deck.name.length <= 24);
@@ -57,7 +81,7 @@ test('data: ids, copy, colours and emoji are well-formed', () => {
     assert.ok(deck.tag.length >= 3 && deck.tag.length <= 20);
     assert.match(deck.color, /^#[0-9A-F]{6}$/i);
     assert.ok([...deck.emoji].length <= 3);
-    assert.equal(deck.words.length, deck.id === 'everything' ? 400 : 40);
+    assert.equal(deck.words.length, deck.id === 'everything' ? 440 : 40);
   }
   assert.equal(BUILT_IN_DECKS.length + 1, ALL_DECKS.length);
   assert.equal(TEAM_COLORS.length, 4);
@@ -95,10 +119,10 @@ test('data: Everything Mix combines every prompt without duplicates', () => {
       total += 1;
     }
   }
-  assert.equal(total, 400);
-  assert.equal(unique.size, 400);
-  assert.equal(EVERYTHING_DECK.words.length, 400);
-  assert.equal(countByLevel(EVERYTHING_DECK.words).all, 400);
+  assert.equal(total, 440);
+  assert.equal(unique.size, 440);
+  assert.equal(EVERYTHING_DECK.words.length, 440);
+  assert.equal(countByLevel(EVERYTHING_DECK.words).all, 440);
 });
 
 test('engine: shuffle is a non-mutating permutation', () => {
@@ -163,7 +187,7 @@ test('engine: WordBag exhausts the pool before reshuffling and never repeats bac
       previous = d.text;
       firstCycle.add(d.text);
     }
-    assert.equal(firstCycle.size, 400, `seed ${seed} did not cover the whole pool`);
+    assert.equal(firstCycle.size, 440, `seed ${seed} did not cover the whole pool`);
   }
   assert.equal(bag.drawCount, 30);
 });

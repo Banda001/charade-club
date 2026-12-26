@@ -50,6 +50,7 @@ const DEFAULT_SETTINGS = {
 };
 const CUSTOM_BLURB = 'A custom deck made by you.';
 const TICKER_ITEMS = [
+  'First date',
   'Date night',
   'The group chat',
   'Youth fellowship',
@@ -57,8 +58,8 @@ const TICKER_ITEMS = [
   'Family game night',
   "Kids' corner",
   'Office party',
-  'Dinner party',
-  'Game day',
+  'Chisanyama & chill',
+  'Match day',
   'Movie night',
   'Surprise me',
 ];
@@ -215,7 +216,7 @@ function siteFooter() {
         ${BRAND_SVG}
         <span>Charade Club<span class="brand-dot">.</span></span>
       </span>
-      <p class="footer-note">© ${new Date().getFullYear()} Charade Club. Made for game nights, youth camps and loud rooms.</p>
+      <p class="footer-note">© ${new Date().getFullYear()} Charade Club. Made for game nights, youth camps and loud rooms across Zambia.</p>
       <div class="footer-links">
         <button type="button" class="nav-link" ${SAID}>How to play</button>
         <a class="nav-link" href="https://github.com/Banda001/charade-club" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -555,21 +556,21 @@ function heroTemplate() {
     ${homeHeader()}
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-star">${icon('star', 14)}</span> The act-it-out party game</div>
+        <div class="eyebrow"><span class="eyebrow-star">${icon('star', 14)}</span> The act-it-out party game · Made for Zambia</div>
         <h1 id="hero-title">Stop talking.<br /><span class="hero-hl">Start acting.<svg class="hero-underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15C48 3 84 20 128 11 172 2 225 8 295 13" fill="none" stroke="#FF5B35" stroke-width="8" stroke-linecap="round"/></svg></span></h1>
-        <p class="hero-lede">Charade Club turns any room into a stage. <strong>Pick a deck built for your crowd</strong>, split into teams and act out ridiculous prompts before the clock runs out.</p>
+        <p class="hero-lede">Charade Club turns any room in Zambia into a stage. <strong>Pick a deck built for your people</strong> — first dates, the group chat, youth camp or a Sunday chisanyama — then act out ridiculous prompts before the clock runs out.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-primary btn-lg" data-action="scroll-decks">Pick your vibe ${icon('arrowRight', 20)}</button>
           <button type="button" class="btn btn-ghost btn-lg" ${SAID}>${icon('play', 18)} How to play</button>
         </div>
         <div class="hero-stats" aria-label="Game facts">
-          <div class="stat"><strong>400+</strong><span>prompts</span></div>
-          <div class="stat"><strong>10</strong><span>curated vibes</span></div>
+          <div class="stat"><strong>440</strong><span>prompts</span></div>
+          <div class="stat"><strong>11</strong><span>curated vibes</span></div>
           <div class="stat"><strong>2–4</strong><span>teams</span></div>
         </div>
       </div>
 
-      <div class="hero-art" role="img" aria-label="A stack of colourful Charade Club prompt cards: Left on read for The Group Chat, Slow dance for Date Night, and Campfire sing-along for Youth Night.">
+      <div class="hero-art" role="img" aria-label="A stack of colourful Charade Club prompt cards: Left on read for The Group Chat, Slow dance for Date Night, and Roasting maize at camp for Youth Night.">
         <div class="hero-sun" aria-hidden="true"></div>
         <div class="hand-note" aria-hidden="true">no talking!<svg width="48" height="34" viewBox="0 0 48 34" fill="none"><path d="M44 4C31 7 17 11 9 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="m5 17 4 8 8-4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
@@ -592,7 +593,7 @@ function heroTemplate() {
         <div class="hero-card hero-card--c" aria-hidden="true">
           <div class="hero-card-inner">
             <div class="hero-mini-top"><span class="hero-pill">🔥 Youth night</span></div>
-            <div class="hero-word">Campfire sing-along</div>
+            <div class="hero-word">Roasting maize at camp</div>
             <div class="hero-mini-foot"><span>+1 point</span>${icon('sparkles', 15)}</div>
           </div>
         </div>
@@ -658,7 +659,7 @@ function homeTemplate() {
               <span class="kicker">Pick your vibe</span>
               <h2 id="decks-heading">What's the occasion?</h2>
             </div>
-            <p>Ten handcrafted decks for every kind of crowd, one giant mix — plus a studio to build your own.</p>
+            <p>Eleven handcrafted decks for every kind of Zed crowd, one giant mix — plus a studio to build your own.</p>
           </div>
           <div class="deck-grid">
             ${customCards}
@@ -825,7 +826,7 @@ function setupTemplate(deck) {
               <span class="step-chip" aria-hidden="true">01</span>
               <div>
                 <h2 id="teams-heading">Who's playing?</h2>
-                <p>Two to four teams. Names are editable; trash talk is mandatory.</p>
+                <p>Two to four teams. Names are editable; the banter is mandatory.</p>
               </div>
             </div>
             <div class="team-list">${teams}</div>
@@ -834,6 +835,7 @@ function setupTemplate(deck) {
                 ? `<button type="button" class="add-team-btn" data-action="add-team">${icon('plus', 18)} Add another team</button>`
                 : ''
             }
+            <p class="field-hint team-pair-hint">Just the two of you? Use two teams of one — one acts, the other guesses, then swap.</p>
           </section>
 
           <section class="form-card" aria-labelledby="rules-heading">
@@ -1038,7 +1040,7 @@ function studioTemplate() {
             <div class="studio-fields">
               <div class="field field--full">
                 <label class="field-label" for="deck-name">Deck name</label>
-                <input class="text-input" id="deck-name" name="deck-name" type="text" maxlength="32" placeholder="e.g. Cabin Weekend" autocomplete="off" value="${esc(st.name)}" aria-describedby="name-error" />
+                <input class="text-input" id="deck-name" name="deck-name" type="text" maxlength="32" placeholder="e.g. Kitchen Party" autocomplete="off" value="${esc(st.name)}" aria-describedby="name-error" />
                 <span class="name-error" id="name-error" hidden></span>
               </div>
               <div class="field field--full">
@@ -1073,7 +1075,7 @@ function studioTemplate() {
               </div>
             </div>
             <label class="sr-only" for="deck-words">Prompts, one per line</label>
-            <textarea class="words-input" id="deck-words" name="deck-words" rows="12" spellcheck="false" placeholder="Inside joke that needs context&#10;Dance move | easy&#10;Family legend | hard">${esc(st.wordsText)}</textarea>
+            <textarea class="words-input" id="deck-words" name="deck-words" rows="12" spellcheck="false" placeholder="Komboni inside joke that needs context&#10;Kitchen party dance | easy&#10;Lobola negotiation | hard">${esc(st.wordsText)}</textarea>
             <div class="words-feedback ${wordsFeedbackClass(parsed)}" id="words-feedback" aria-live="polite">${wordsFeedbackHTML(parsed)}</div>
           </section>
 
@@ -1093,7 +1095,7 @@ function studioTemplate() {
           <div id="studio-preview">${studioPreviewHTML()}</div>
           <div class="studio-tip">
             ${icon('lightbulb', 20)}
-            <div><strong>Make it actable.</strong> The best charades prompts are things you can show without saying a word — actions, characters, animals, films, famous moments. Save the abstract stuff for the hard lines.</div>
+            <div><strong>Make it actable.</strong> The best charades prompts are things you can show without saying a word — actions, characters, animals, films, Bible stories, Zed moments. Save the abstract stuff for the hard lines.</div>
           </div>
         </aside>
       </div>
