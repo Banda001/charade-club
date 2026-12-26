@@ -6,6 +6,8 @@ Charade Club is a fast, colourful, act-it-out party game for one shared phone (o
 
 No sign-ups, no backend, no app store — just static files that run in the browser and work offline once loaded.
 
+**Play now:** <https://charade-club.jb938047.workers.dev> · **Source:** <https://github.com/Banda001/charade-club>
+
 ## Features
 
 - **10 curated decks, 40 prompts each** — date night, friends, youth fellowship, Bible stories, family, kids, office, dinner party, sports and movie/TV night.
@@ -144,6 +146,8 @@ The repo is configured for **Cloudflare Workers Static Assets** (assets-only Wor
 npx wrangler login     # opens the browser to authorise Cloudflare
 npm run deploy         # wrangler deploy → https://charade-club.<your-subdomain>.workers.dev
 ```
+
+This repo is live at **<https://charade-club.jb938047.workers.dev>**.
 
 Check the config without deploying with `npx wrangler deploy --dry-run --outdir dist`.
 
