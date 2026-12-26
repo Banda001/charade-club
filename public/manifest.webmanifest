@@ -1,0 +1,25 @@
+{
+  "name": "Charade Club",
+  "short_name": "Charade Club",
+  "description": "The fast, frantic act-it-out party game with decks for couples, friends, youth fellowships, family nights and more.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F1E5",
+  "theme_color": "#F7F1E5",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# wrangler / Cloudflare local state
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+
+# logs & coverage
+*.log
+npm-debug.log*
+coverage/
+dist/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
