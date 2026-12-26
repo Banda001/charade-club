@@ -38,7 +38,7 @@ Every built-in deck is balanced by difficulty (easy / medium / hard) so the Diff
 
 ## Quick start
 
-Requires **Node.js 20+**.
+Requires **Node.js 20+** (22 LTS or newer recommended).
 
 ```bash
 npm install       # installs Wrangler for deploying (the site itself has zero runtime deps)
